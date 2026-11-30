@@ -116,6 +116,10 @@
       <div class="color-row"><input type="color" id="color" value="#2f7a54"><input type="text" id="colorHex" value="#2f7a54" style="flex:1"></div>
       <div class="swatches" id="swatches"></div>
     </div>
+    <div class="group">
+      <label for="panel">Warna Panel</label>
+      <div class="color-row"><input type="color" id="panel" value="#ffffff"><input type="text" id="panelHex" value="#ffffff" style="flex:1"></div>
+      <div class="swatches" id="panelSwatches"></div>
     <div class="actions">
       <button class="btn btn-primary" id="dlZip">⬇️ Download Template Lengkap (.zip)</button>
       <button class="btn btn-ghost" id="dlLogin">Download login.html saja</button>
@@ -382,7 +386,7 @@ $(endif)
 const TEMPLATE_FILES=['login.html','alogin.html','status.html','logout.html','error.html','errors.txt','md5.js','README.md'];
 const DEF_TITLES=['Signature Blend ☕','Ngopi Bareng 🧋','Perfect Afternoon ✨','Menu Favorit 🍰'];
 const opts={name:'Nama Cafe Anda',welcome:'Masukkan kode dari struk kamu untuk terhubung ke WiFi.',
-  initials:'CO',logoData:null,bgData:null,color:'#2f7a54',
+  initials:'CO',logoData:null,bgData:null,color:'#2f7a54', panel:'#ffffff',
   slideImg:[null,null,null,null], slideTitle:DEF_TITLES.slice()};
 let device='desktop';
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -393,7 +397,7 @@ function slug(s){return (s||'cafe').toLowerCase().replace(/[^a-z0-9]+/g,'-').rep
 function applyBranding(raw){
   var rgb=hexToRgb(opts.color);
   var out=raw
-    .split('--brand:#2f7a54;').join('--brand:'+opts.color+';')
+    .split('--card:#ffffff;').join('--card:'+(opts.panel||'#ffffff')+';').split('--brand:#2f7a54;').join('--brand:'+opts.color+';')
     .split('--brand-dark:#1f5c3d;').join('--brand-dark:'+darken(opts.color,0.78)+';')
     .split('rgba(47,122,84,.16)').join('rgba('+rgb.r+','+rgb.g+','+rgb.b+',.16)')
     .split('Nama Cafe Anda').join(esc(opts.name||'Nama Cafe Anda'))
@@ -467,6 +471,9 @@ document.getElementById('dlLogin').addEventListener('click',()=>dl('login.html',
 document.getElementById('dlZip').addEventListener('click',downloadZip);
 [{n:'Red',c:'#e23b31'},{n:'Red-Orange',c:'#e8562c'},{n:'Orange',c:'#ed6a2c'},{n:'Yellow-Orange',c:'#f4a93b'},{n:'Yellow',c:'#f7e93e'},{n:'Yellow-Green',c:'#c3d640'},{n:'Green',c:'#3aa24c'},{n:'Blue-Green',c:'#2ba69a'},{n:'Blue',c:'#26268f'},{n:'Blue-Violet',c:'#4b2e91'},{n:'Violet',c:'#7e4ca0'},{n:'Red-Violet',c:'#9b2062'}].forEach(function(o){var s=document.createElement('div');s.className='sw';s.style.background=o.c;s.title=o.n;s.onclick=function(){opts.color=o.c;document.getElementById('color').value=o.c;document.getElementById('colorHex').value=o.c;render();};document.getElementById('swatches').appendChild(s);});
 document.getElementById('siteYear').textContent=new Date().getFullYear();
+document.getElementById('panel').addEventListener('input',function(e){opts.panel=e.target.value;document.getElementById('panelHex').value=e.target.value;render();});
+document.getElementById('panelHex').addEventListener('input',function(e){var v=e.target.value.trim();if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)){opts.panel=v;document.getElementById('panel').value=v.length===4?'#'+v.slice(1).split('').map(function(c){return c+c;}).join(''):v;render();}});
+[{n:'Putih',c:'#ffffff'},{n:'Abu terang',c:'#f5f7fa'},{n:'Krem',c:'#fdf6ec'},{n:'Biru muda',c:'#eef3fb'},{n:'Hijau muda',c:'#eef5ef'},{n:'Gelap',c:'#1e293b'}].forEach(function(o){var s=document.createElement('div');s.className='sw';s.style.background=o.c;s.title=o.n;s.onclick=function(){opts.panel=o.c;document.getElementById('panel').value=o.c;document.getElementById('panelHex').value=o.c;render();};document.getElementById('panelSwatches').appendChild(s);});
 render();
 </script>
 </body>

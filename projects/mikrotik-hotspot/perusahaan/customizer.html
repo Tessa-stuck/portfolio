@@ -145,6 +145,10 @@
       </div>
       <div class="swatches" id="swatches"></div>
     </div>
+    <div class="group">
+      <label for="panel">Warna Panel</label>
+      <div class="color-row"><input type="color" id="panel" value="#ffffff"><input type="text" id="panelHex" value="#ffffff" style="flex:1"></div>
+      <div class="swatches" id="panelSwatches"></div>
 
     <div class="group">
       <label for="font">Font</label>
@@ -361,7 +365,7 @@ const TEMPLATE_FILES = ['login.html','alogin.html','status.html','logout.html','
 
 const opts = {
   company:'NAMA PERUSAHAAN ANDA', initials:'CO', logoData:null, bgData:null,
-  color:'#1e40af', font:DEFAULT_FONT,
+  color:'#1e40af', panel:'#ffffff', font:DEFAULT_FONT,
   headline:'Jaringan WiFi Perusahaan',
   subtext:'Silakan masuk menggunakan akun perusahaan Anda. Akses internet hanya untuk keperluan kerja sesuai kebijakan yang berlaku.'
 };
@@ -379,7 +383,7 @@ function slug(s){return (s||'hotspot').toLowerCase().replace(/[^a-z0-9]+/g,'-').
 function applyBranding(raw){
   var rgb = hexToRgb(opts.color);
   var out = raw
-    .split('--brand:#1e40af;').join('--brand:'+opts.color+';')
+    .split('--card:#ffffff;').join('--card:'+(opts.panel||'#ffffff')+';').split('--brand:#1e40af;').join('--brand:'+opts.color+';')
     .split('--brand-dark:#1e3a8a;').join('--brand-dark:'+darken(opts.color,0.8)+';')
     .split('rgba(30,64,175,.12)').join('rgba('+rgb.r+','+rgb.g+','+rgb.b+',.12)')
     .split(DEFAULT_FONT).join(opts.font)
@@ -514,6 +518,9 @@ document.getElementById('dlZip').addEventListener('click',downloadZip);
   document.getElementById('swatches').appendChild(s);
 });
 
+document.getElementById('panel').addEventListener('input',function(e){opts.panel=e.target.value;document.getElementById('panelHex').value=e.target.value;render();});
+document.getElementById('panelHex').addEventListener('input',function(e){var v=e.target.value.trim();if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)){opts.panel=v;document.getElementById('panel').value=v.length===4?'#'+v.slice(1).split('').map(function(c){return c+c;}).join(''):v;render();}});
+[{n:'Putih',c:'#ffffff'},{n:'Abu terang',c:'#f5f7fa'},{n:'Krem',c:'#fdf6ec'},{n:'Biru muda',c:'#eef3fb'},{n:'Hijau muda',c:'#eef5ef'},{n:'Gelap',c:'#1e293b'}].forEach(function(o){var s=document.createElement('div');s.className='sw';s.style.background=o.c;s.title=o.n;s.onclick=function(){opts.panel=o.c;document.getElementById('panel').value=o.c;document.getElementById('panelHex').value=o.c;render();};document.getElementById('panelSwatches').appendChild(s);});
 render();
 </script>
 </body>

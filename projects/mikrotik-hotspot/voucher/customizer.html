@@ -127,6 +127,10 @@
       <div class="color-row"><input type="color" id="color" value="#5457e6"><input type="text" id="colorHex" value="#5457e6" style="flex:1"></div>
       <div class="swatches" id="swatches"></div>
     </div>
+    <div class="group">
+      <label for="panel">Warna Panel</label>
+      <div class="color-row"><input type="color" id="panel" value="#ffffff"><input type="text" id="panelHex" value="#ffffff" style="flex:1"></div>
+      <div class="swatches" id="panelSwatches"></div>
     <div class="actions">
       <button class="btn btn-primary" id="dlZip">⬇️ Download Template Lengkap (.zip)</button>
       <button class="btn btn-ghost" id="dlLogin">Download login.html saja</button>
@@ -400,7 +404,7 @@ $(endif)
 const TEMPLATE_FILES=['login.html','alogin.html','status.html','logout.html','error.html','errors.txt','md5.js','README.md'];
 const opts={
   name:'Nama Brand Anda', subtitle:'Masuk pakai kode voucher untuk mulai browsing.',
-  wa:'6281234567890', initials:'CO', logoData:null, bgData:null, color:'#5457e6',
+  wa:'6281234567890', initials:'CO', logoData:null, bgData:null, color:'#5457e6', panel:'#ffffff',
   slideImg:[null,null,null],
   slideKicker:['Internet Publik','Voucher Praktis','Di Mana Saja'],
   slideTitle:['Cepat & Stabil ⚡','Beli, Masukkan, Konek 🎫','Nikmati Koneksinya 🌐'],
@@ -416,7 +420,7 @@ function slug(s){return (s||'voucher').toLowerCase().replace(/[^a-z0-9]+/g,'-').
 function applyBranding(raw){
   var rgb=hexToRgb(opts.color);
   var out=raw
-    .split('--brand:#5457e6;').join('--brand:'+opts.color+';')
+    .split('--card:#ffffff;').join('--card:'+(opts.panel||'#ffffff')+';').split('--brand:#5457e6;').join('--brand:'+opts.color+';')
     .split('--brand-dark:#3a3ccc;').join('--brand-dark:'+darken(opts.color,0.72)+';')
     .split('rgba(84,87,230,.16)').join('rgba('+rgb.r+','+rgb.g+','+rgb.b+',.16)')
     .split('Nama Brand Anda').join(esc(opts.name||'Nama Brand Anda'))
@@ -428,7 +432,7 @@ function applyBranding(raw){
     return '<div class="slide s'+(i+1)+'"'+style+'><div class="cap"><small>'+esc(opts.slideKicker[i])+'</small><h3>'+esc(opts.slideTitle[i])+'</h3></div></div>';
   });
   var pi=0;
-  out=out.replace(/<div class="price-row"><div><div class="d">[^<]*<\/div><div class="sub">([^<]*)<\/div><\/div><div class="p">[^<]*<\/div><\/div>/g,function(m,sub){
+  out=out.replace(/<div class="price-row">\s*<div><div class="d">[^<]*<\/div><div class="sub">([^<]*)<\/div><\/div>\s*<div class="p">[^<]*<\/div>\s*<\/div>/g,function(m,sub){
     var i=pi++;
     return '<div class="price-row"><div><div class="d">'+esc(opts.priceDur[i])+'</div><div class="sub">'+sub+'</div></div><div class="p">'+esc(opts.priceVal[i])+'</div></div>';
   });
@@ -502,6 +506,9 @@ document.getElementById('dlLogin').addEventListener('click',()=>dl('login.html',
 document.getElementById('dlZip').addEventListener('click',downloadZip);
 [{n:'Red',c:'#e23b31'},{n:'Red-Orange',c:'#e8562c'},{n:'Orange',c:'#ed6a2c'},{n:'Yellow-Orange',c:'#f4a93b'},{n:'Yellow',c:'#f7e93e'},{n:'Yellow-Green',c:'#c3d640'},{n:'Green',c:'#3aa24c'},{n:'Blue-Green',c:'#2ba69a'},{n:'Blue',c:'#26268f'},{n:'Blue-Violet',c:'#4b2e91'},{n:'Violet',c:'#7e4ca0'},{n:'Red-Violet',c:'#9b2062'}].forEach(function(o){var s=document.createElement('div');s.className='sw';s.style.background=o.c;s.title=o.n;s.onclick=function(){opts.color=o.c;document.getElementById('color').value=o.c;document.getElementById('colorHex').value=o.c;render();};document.getElementById('swatches').appendChild(s);});
 document.getElementById('siteYear').textContent=new Date().getFullYear();
+document.getElementById('panel').addEventListener('input',function(e){opts.panel=e.target.value;document.getElementById('panelHex').value=e.target.value;render();});
+document.getElementById('panelHex').addEventListener('input',function(e){var v=e.target.value.trim();if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)){opts.panel=v;document.getElementById('panel').value=v.length===4?'#'+v.slice(1).split('').map(function(c){return c+c;}).join(''):v;render();}});
+[{n:'Putih',c:'#ffffff'},{n:'Abu terang',c:'#f5f7fa'},{n:'Krem',c:'#fdf6ec'},{n:'Biru muda',c:'#eef3fb'},{n:'Hijau muda',c:'#eef5ef'},{n:'Gelap',c:'#1e293b'}].forEach(function(o){var s=document.createElement('div');s.className='sw';s.style.background=o.c;s.title=o.n;s.onclick=function(){opts.panel=o.c;document.getElementById('panel').value=o.c;document.getElementById('panelHex').value=o.c;render();};document.getElementById('panelSwatches').appendChild(s);});
 render();
 </script>
 </body>
